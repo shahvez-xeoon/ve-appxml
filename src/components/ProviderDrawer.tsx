@@ -97,8 +97,10 @@ const ProviderDrawer = ({
       style={{
         flex: 1,
         backgroundColor: drawerBlur
-          ? `${colors.surfaceContainerLow}${Math.round(255 * (0.9 - blurStrength / 250)).toString(16).padStart(2, '0')}`
-          : colors.surfaceContainerLow,
+          ? 'rgba(6, 22, 36, 0.66)'
+          : 'rgba(7, 24, 38, 0.94)',
+        borderRightWidth: 1,
+        borderRightColor: 'rgba(170, 236, 255, 0.24)',
       }}>
       {drawerBlur ? (
         <BlurView
@@ -124,12 +126,12 @@ const ProviderDrawer = ({
           <Text
             className="text-2xl font-bold"
             style={{color: colors.onSurface}}>
-            Select Provider
+            AERON Sources
           </Text>
           <Text
             className="mt-1 text-sm"
             style={{color: colors.onSurfaceVariant}}>
-            Content source
+            Liquid stream hubs
           </Text>
         </View>
         {isTV ? (

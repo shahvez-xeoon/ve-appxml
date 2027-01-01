@@ -244,16 +244,16 @@ export const HeroTopButton = React.forwardRef<
         onPress={onPress}
         android_ripple={{color: filled ? 'rgba(0,0,0,0.16)' : 'rgba(255,255,255,0.18)', borderless: false}}
         style={{
-          backgroundColor: filled ? '#282828' : undefined,
-          borderRadius: filled ? 24 : undefined,
-          borderColor: filled ? '#404040' : undefined,
-          borderWidth: filled ? 1 : 0,
+          backgroundColor: filled ? 'rgba(14, 48, 72, 0.64)' : 'rgba(10, 34, 52, 0.46)',
+          borderRadius: 24,
+          borderColor: 'rgba(175, 236, 255, 0.36)',
+          borderWidth: 1,
           alignItems: 'center',
-          height: 48,
+          height: 46,
           justifyContent: 'center',
           opacity: disabled ? 0 : 1,
           overflow: 'hidden',
-          width: 48,
+          width: 46,
         }}>
         <MaterialCommunityIcons
           name={icon}
@@ -836,8 +836,10 @@ const Hero = memo(
                   style={{
                     width: posterSize.width,
                     height: posterSize.height,
-                    borderRadius: 12,
-                    elevation: 12,
+                    borderRadius: 20,
+                    borderWidth: 1.2,
+                    borderColor: 'rgba(186, 238, 255, 0.38)',
+                    elevation: 14,
                     overflow: 'hidden',
                   }}>
                   <Image
@@ -867,7 +869,7 @@ const Hero = memo(
               <HeroTopButton
                 ref={setHamburgerRef}
                 onLayout={updateHamburgerNode}
-                icon="menu"
+                icon="view-grid-outline"
                 iconColor={searchButtonColor}
                 label="Open provider drawer"
                 disabled={isDrawerOpen}
@@ -955,27 +957,16 @@ const Hero = memo(
                       <View
                         key={genre}
                         style={{
-                          backgroundColor:
-                            ambientBackdrop?.kind === 'ambient-fluid'
-                              ? isLight
-                                ? 'rgba(255,255,255,0.48)'
-                                : 'rgba(255,255,255,0.12)'
-                              : isLight
-                                ? hexToRgba(colors.surfaceContainerHigh, 0.88)
-                                : 'rgba(32, 28, 28, 0.82)',
-                          borderColor:
-                            ambientBackdrop?.kind === 'ambient-fluid'
-                              ? isLight
-                                ? 'rgba(0,0,0,0.12)'
-                                : 'rgba(255,255,255,0.24)'
-                              : isLight
-                                ? colors.outlineVariant
-                                : 'rgba(255,255,255,0.24)',
-                          borderRadius:
-                            ambientBackdrop?.kind === 'ambient-fluid' ? 999 : 12,
+                          backgroundColor: isLight
+                            ? 'rgba(220, 244, 255, 0.72)'
+                            : 'rgba(14, 52, 78, 0.52)',
+                          borderColor: isLight
+                            ? 'rgba(14, 116, 144, 0.25)'
+                            : 'rgba(175, 236, 255, 0.36)',
+                          borderRadius: 999,
                           borderWidth: 1,
-                          paddingHorizontal: posterLike ? 8 : 10,
-                          paddingVertical: posterLike ? 3 : 6,
+                          paddingHorizontal: posterLike ? 10 : 12,
+                          paddingVertical: posterLike ? 4 : 6,
                         }}>
                         <AppText
                           role={
@@ -1002,7 +993,7 @@ const Hero = memo(
                 marginTop: posterLike ? 10 : 14,
                 width: '100%',
               }}>
-              {ambientBackdrop?.kind === 'ambient-fluid' && !isTV ? (
+              {!isTV ? (
                 <Pressable
                   ref={watchNowRef as any}
                   onLayout={updateWatchNowNode}
@@ -1014,35 +1005,45 @@ const Hero = memo(
                       style={{
                         height: 48,
                         borderRadius: 24,
-                        paddingHorizontal: 22,
-                        backgroundColor: ambientHexToRgba(
-                          ambientBackdrop.ctaFill,
-                          pressed ? 0.96 : 0.86,
-                        ),
-                        borderColor: ambientBackdrop.ctaBorder,
-                        borderWidth: 1,
-                        shadowColor: ambientBackdrop.primaryGlow,
+                        paddingHorizontal: 26,
+                        overflow: 'hidden',
+                        backgroundColor: pressed
+                          ? 'rgba(56, 189, 248, 0.46)'
+                          : 'rgba(18, 92, 134, 0.56)',
+                        borderColor: 'rgba(204, 244, 255, 0.62)',
+                        borderWidth: 1.2,
+                        shadowColor: '#38BDF8',
                         shadowOffset: {width: 0, height: 6},
-                        shadowOpacity: 0.45,
-                        shadowRadius: 14,
-                        elevation: 8,
+                        shadowOpacity: 0.5,
+                        shadowRadius: 16,
+                        elevation: 10,
                         flexDirection: 'row',
                         alignItems: 'center',
                         justifyContent: 'center',
                         gap: 8,
                       }}>
+                      <LinearGradient
+                        pointerEvents="none"
+                        colors={[
+                          'rgba(210, 246, 255, 0.34)',
+                          'rgba(56, 189, 248, 0.16)',
+                          'rgba(8, 47, 73, 0.28)',
+                        ]}
+                        style={{position: 'absolute', inset: 0}}
+                      />
                       <MaterialCommunityIcons
-                        name="play"
-                        size={18}
-                        color={ambientBackdrop.ctaText}
+                        name="play-circle"
+                        size={20}
+                        color="#F0FBFF"
                       />
                       <AppText
                         role="labelLarge"
                         style={{
-                          color: ambientBackdrop.ctaText,
+                          color: '#F0FBFF',
                           fontWeight: '700',
+                          letterSpacing: 0.3,
                         }}>
-                        Watch now
+                        Stream Now
                       </AppText>
                     </View>
                   )}

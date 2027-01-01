@@ -5,7 +5,7 @@ export type SeedOption = {
   color: string;
 };
 
-export const DEFAULT_SEED = '#FFFFFF';
+export const DEFAULT_SEED = '#38BDF8';
 export const LEGACY_TERTIARY_BACKGROUND = '#171717';
 
 export type HexColor = `#${string}`;
@@ -320,20 +320,20 @@ export const createMinimalSurfaceRoles = (
 
   const isPureBlack = baseBackground.toUpperCase() === '#000000';
   const surfaceContainerLow: HexColor = isPureBlack
-    ? LEGACY_TERTIARY_BACKGROUND
-    : mixHex(baseBackground, '#FFFFFF', 0.065);
+    ? '#071522'
+    : mixHex(baseBackground, '#38BDF8', 0.08);
   const surfaceContainer: HexColor = isPureBlack
-    ? LEGACY_TERTIARY_BACKGROUND
-    : mixHex(baseBackground, '#FFFFFF', 0.095);
+    ? '#0B1D2E'
+    : mixHex(baseBackground, '#38BDF8', 0.12);
   const surfaceContainerHigh: HexColor = isPureBlack
-    ? '#212124'
-    : mixHex(baseBackground, '#FFFFFF', 0.13);
+    ? '#10283E'
+    : mixHex(baseBackground, '#38BDF8', 0.17);
   const surfaceContainerHighest: HexColor = isPureBlack
-    ? '#2A2A2E'
-    : mixHex(baseBackground, '#FFFFFF', 0.17);
+    ? '#163552'
+    : mixHex(baseBackground, '#38BDF8', 0.22);
   const outlineVariant: HexColor = isPureBlack
-    ? '#3A3A3F'
-    : mixHex(baseBackground, '#FFFFFF', 0.16);
+    ? '#254E6E'
+    : mixHex(baseBackground, '#7DD3FC', 0.26);
 
   return {
     surface: surfaceContainerLow,
@@ -381,11 +381,11 @@ export const LEGACY_NEUTRAL_SURFACE_ROLES = {
  * full Material 3 palette, so every option yields usable contrast in both modes.
  */
 export const M3_SEEDS: SeedOption[] = [
-  {name: 'White', color: DEFAULT_SEED},
-  {name: 'Tomato', color: '#FF6347'},
-  {name: 'Gray', color: '#9E9E9E'},
-  {name: 'Blue', color: '#2196F3'},
-  {name: 'Lavender', color: '#B2A4D4'},
+  {name: 'Aqua Glass', color: DEFAULT_SEED},
+  {name: 'Ice Pearl', color: '#E0F7FF'},
+  {name: 'Mint Wave', color: '#2DD4BF'},
+  {name: 'Deep Ocean', color: '#0284C7'},
+  {name: 'Aurora', color: '#818CF8'},
 ];
 
 export const isCuratedSeed = (color: string): boolean =>

@@ -8,8 +8,8 @@ import {
   type HexColor,
 } from './seeds';
 
-export const DEFAULT_AMBIENT_FLUID_SEED: HexColor = '#D9A75A';
-export const DEFAULT_AMBIENT_FLUID_SECONDARY: HexColor = '#3B646C';
+export const DEFAULT_AMBIENT_FLUID_SEED: HexColor = '#38BDF8';
+export const DEFAULT_AMBIENT_FLUID_SECONDARY: HexColor = '#0E7490';
 
 export type AmbientArtworkColors = {
   primary: HexColor;
@@ -198,11 +198,11 @@ export const resolveAmbientBackdrop = (
       mixHex(secondary, '#0B0E11', 0.72),
       baseColor,
     ],
-    glassSurface: hexToRgba(mixHex('#262B30', secondary, 0.28), 0.58),
-    glassSurfaceBottom: hexToRgba(mixHex('#181B1F', primary, 0.22), 0.64),
-    glassBorder: 'rgba(255, 255, 255, 0.18)',
-    glassSelection: hexToRgba(primary, 0.38),
-    glassSelectionBorder: hexToRgba('#FFFFFF', 0.26),
+    glassSurface: hexToRgba(mixHex('#10324A', secondary, 0.34), 0.50),
+    glassSurfaceBottom: hexToRgba(mixHex('#071B2C', primary, 0.26), 0.60),
+    glassBorder: 'rgba(175, 236, 255, 0.32)',
+    glassSelection: hexToRgba(primary, 0.34),
+    glassSelectionBorder: 'rgba(215, 246, 255, 0.50)',
     ctaFill,
     ctaBorder: hexToRgba('#FFFFFF', 0.34),
     ctaText: readableOnColor(ctaFill),

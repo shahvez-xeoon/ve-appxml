@@ -37,10 +37,16 @@ export type BackgroundPreset = {
 export const THEME_BACKGROUND_PRESETS: BackgroundPreset[] = [
   {
     id: 'default',
-    label: 'Default',
-    kind: 'color',
-    dark: {base: '#000000'},
-    light: {base: '#F6F6F8'},
+    label: 'Liquid Aqua',
+    kind: 'gradient',
+    dark: {
+      base: '#030A12',
+      gradient: ['#0B2A3E', '#061624', '#030A12'],
+    },
+    light: {
+      base: '#EDF7FC',
+      gradient: ['#CFEFFD', '#E3F4FC', '#EDF7FC'],
+    },
   },
   {
     id: 'slate',

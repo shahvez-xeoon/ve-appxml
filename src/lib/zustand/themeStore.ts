@@ -48,8 +48,8 @@ const useThemeStore = create<Theme>()(
       mode: settingsStorage.getThemeMode(),
       backgroundStyle: settingsStorage.getBackgroundStyle(),
       ambientFluidMode: settingsStorage.getAmbientFluidMode(),
-      blurEnabled: false,
-      blurStrength: 60,
+      blurEnabled: true,
+      blurStrength: 75,
       setBlurEnabled: (blurEnabled: boolean) => set({blurEnabled}),
       setBlurStrength: (blurStrength: number) =>
         set({blurStrength: Math.min(100, Math.max(0, Math.round(blurStrength)))}),

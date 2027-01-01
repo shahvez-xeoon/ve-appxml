@@ -555,28 +555,28 @@ const makeTabIcon =
   );
 
 const homeTabOptions = {
-  title: 'Home',
-  tabBarIcon: makeTabIcon('home-variant', 'home-variant-outline'),
+  title: 'Discover',
+  tabBarIcon: makeTabIcon('water', 'water-outline'),
 };
 const feedTabOptions = {
-  title: 'Feed',
-  tabBarIcon: makeTabIcon('compass', 'compass-outline'),
+  title: 'Pulse',
+  tabBarIcon: makeTabIcon('fire', 'fire'),
 };
 const searchTabOptions = {
-  title: 'Search',
+  title: 'Find',
   tabBarIcon: makeTabIcon('magnify', 'magnify'),
 };
 const watchListTabOptions = {
-  title: 'Library',
-  tabBarIcon: makeTabIcon('bookmark', 'bookmark-outline'),
+  title: 'Vault',
+  tabBarIcon: makeTabIcon('layers-triple', 'layers-triple-outline'),
 };
 const downloadsTabOptions = {
-  title: 'Downloads',
-  tabBarIcon: makeTabIcon('download', 'download-outline'),
+  title: 'Offline',
+  tabBarIcon: makeTabIcon('cloud-download', 'cloud-download-outline'),
 };
 const settingsTabOptions = {
-  title: 'Settings',
-  tabBarIcon: makeTabIcon('cog', 'cog-outline'),
+  title: 'Control',
+  tabBarIcon: makeTabIcon('tune-variant', 'tune-variant'),
 };
 
 function TabScreenInsetProvider({
@@ -1324,10 +1324,9 @@ const App = () => {
   }, []);
 
   useEffect(() => {
-    const version = getAppConfigVersion();
-    if (!version) return;
-    const build = getStartupNoticeBuild();
-    return scheduleWhenIdle(signal => checkStartupNotice(version, build, signal), 1800);
+    void getAppConfigVersion;
+    void getStartupNoticeBuild;
+    void checkStartupNotice;
   }, []);
 
   useEffect(() => {
