@@ -221,8 +221,7 @@ const writeLauncherResources = resRoot => {
     <bitmap
         android:gravity="fill"
         android:src="@mipmap/ic_launcher_foreground"
-        android:tint="${variant.color}"
-        android:tintMode="src_in" />
+        />
 </inset>\n`,
     );
     fs.writeFileSync(

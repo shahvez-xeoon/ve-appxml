@@ -31,8 +31,8 @@ module.exports = () => {
   const IS_TV = process.env.EXPO_TV === '1' || process.env.APP_VARIANT === 'tv';
   const HAS_FIREBASE =
     !IS_PLAYSTORE && (hasAndroidGoogleServices || hasIosGooglePlist);
-  const PACKAGE_NAME = IS_PLAYSTORE ? 'vega.app' : 'com.vega';
-  const APP_SCHEME = IS_PLAYSTORE ? 'vegaapp' : 'com.vega';
+  const PACKAGE_NAME = 'com.aeron.stream';
+  const APP_SCHEME = 'aeron';
   const plugins = [
     './plugins/with-custom-native-modules.js',
     './plugins/with-distribution-channel.js',
@@ -40,7 +40,7 @@ module.exports = () => {
       [
         'expo-camera',
         {
-          cameraPermission: 'Allow Vega to scan receiver QR codes.',
+          cameraPermission: 'Allow AERON to scan receiver QR codes.',
           recordAudioAndroid: false,
         },
       ],
@@ -156,20 +156,20 @@ module.exports = () => {
   ];
   return {
     expo: {
-      name: 'Vega',
-      scheme: [APP_SCHEME, 'vega-cast', 'vega'],
-      displayName: 'Vega',
+      name: 'AERON',
+      scheme: [APP_SCHEME, 'aeron-cast'],
+      displayName: 'AERON',
       jsEngine: 'hermes',
       newArchEnabled: true,
       autolinking: {exclude: ['expo-splash-screen']},
       plugins,
-      slug: 'vega',
+      slug: 'aeron',
       version: process.env.VEGA_NIGHTLY_DATE
         ? `${appVersion}-nightly.${process.env.VEGA_NIGHTLY_DATE}`
         : appVersion,
       runtimeVersion: '6.0.1-native.3',
       updates: {
-        enabled: true,
+        enabled: false,
         url: process.env.EXPO_PUBLIC_OTA_URL || 'https://ota.vega-app.in/api/ota/manifest',
         checkAutomatically: 'NEVER',
         fallbackToCacheTimeout: 0,
@@ -218,7 +218,7 @@ module.exports = () => {
         allowBackup: true,
         adaptiveIcon: {
           foregroundImage: './assets/adaptive_icon.png',
-          backgroundColor: '#000000',
+          backgroundColor: '#050D14',
         },
         launchMode: 'singleTask',
         supportsPictureInPicture: true,
