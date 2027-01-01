@@ -244,9 +244,9 @@ export const HeroTopButton = React.forwardRef<
         onPress={onPress}
         android_ripple={{color: filled ? 'rgba(0,0,0,0.16)' : 'rgba(255,255,255,0.18)', borderless: false}}
         style={{
-          backgroundColor: filled ? 'rgba(14, 48, 72, 0.64)' : 'rgba(10, 34, 52, 0.46)',
-          borderRadius: 24,
-          borderColor: 'rgba(175, 236, 255, 0.36)',
+          backgroundColor: filled ? 'rgba(22, 19, 44, 0.72)' : 'rgba(14, 12, 30, 0.54)',
+          borderRadius: 23,
+          borderColor: 'rgba(200, 216, 255, 0.28)',
           borderWidth: 1,
           alignItems: 'center',
           height: 46,
@@ -836,9 +836,9 @@ const Hero = memo(
                   style={{
                     width: posterSize.width,
                     height: posterSize.height,
-                    borderRadius: 20,
-                    borderWidth: 1.2,
-                    borderColor: 'rgba(186, 238, 255, 0.38)',
+                    borderRadius: 18,
+                    borderWidth: 1,
+                    borderColor: 'rgba(200, 216, 255, 0.28)',
                     elevation: 14,
                     overflow: 'hidden',
                   }}>
@@ -869,7 +869,7 @@ const Hero = memo(
               <HeroTopButton
                 ref={setHamburgerRef}
                 onLayout={updateHamburgerNode}
-                icon="view-grid-outline"
+                icon="menu"
                 iconColor={searchButtonColor}
                 label="Open provider drawer"
                 disabled={isDrawerOpen}
@@ -958,15 +958,15 @@ const Hero = memo(
                         key={genre}
                         style={{
                           backgroundColor: isLight
-                            ? 'rgba(220, 244, 255, 0.72)'
-                            : 'rgba(14, 52, 78, 0.52)',
+                            ? 'rgba(240, 242, 255, 0.76)'
+                            : 'rgba(20, 18, 40, 0.62)',
                           borderColor: isLight
-                            ? 'rgba(14, 116, 144, 0.25)'
-                            : 'rgba(175, 236, 255, 0.36)',
+                            ? 'rgba(99, 102, 241, 0.22)'
+                            : 'rgba(186, 204, 255, 0.26)',
                           borderRadius: 999,
                           borderWidth: 1,
-                          paddingHorizontal: posterLike ? 10 : 12,
-                          paddingVertical: posterLike ? 4 : 6,
+                          paddingHorizontal: 11,
+                          paddingVertical: 4,
                         }}>
                         <AppText
                           role={
@@ -1004,17 +1004,18 @@ const Hero = memo(
                     <View
                       style={{
                         height: 48,
+                        minWidth: 164,
                         borderRadius: 24,
-                        paddingHorizontal: 26,
+                        paddingHorizontal: 28,
                         overflow: 'hidden',
                         backgroundColor: pressed
-                          ? 'rgba(56, 189, 248, 0.46)'
-                          : 'rgba(18, 92, 134, 0.56)',
-                        borderColor: 'rgba(204, 244, 255, 0.62)',
+                          ? 'rgba(108, 140, 255, 0.48)'
+                          : 'rgba(26, 24, 58, 0.72)',
+                        borderColor: 'rgba(196, 214, 255, 0.52)',
                         borderWidth: 1.2,
-                        shadowColor: '#38BDF8',
-                        shadowOffset: {width: 0, height: 6},
-                        shadowOpacity: 0.5,
+                        shadowColor: '#7C5CFF',
+                        shadowOffset: {width: 0, height: 8},
+                        shadowOpacity: 0.45,
                         shadowRadius: 16,
                         elevation: 10,
                         flexDirection: 'row',
@@ -1024,26 +1025,29 @@ const Hero = memo(
                       }}>
                       <LinearGradient
                         pointerEvents="none"
+                        start={{x: 0, y: 0}}
+                        end={{x: 1, y: 1}}
                         colors={[
-                          'rgba(210, 246, 255, 0.34)',
-                          'rgba(56, 189, 248, 0.16)',
-                          'rgba(8, 47, 73, 0.28)',
+                          'rgba(56, 189, 248, 0.44)',
+                          'rgba(139, 92, 246, 0.40)',
+                          'rgba(236, 72, 153, 0.34)',
                         ]}
                         style={{position: 'absolute', inset: 0}}
                       />
                       <MaterialCommunityIcons
-                        name="play-circle"
+                        name="play"
                         size={20}
-                        color="#F0FBFF"
+                        color="#FFFFFF"
                       />
                       <AppText
                         role="labelLarge"
+                        numberOfLines={1}
                         style={{
-                          color: '#F0FBFF',
+                          color: '#FFFFFF',
                           fontWeight: '700',
-                          letterSpacing: 0.3,
+                          letterSpacing: 0.25,
                         }}>
-                        Stream Now
+                        Watch Now
                       </AppText>
                     </View>
                   )}

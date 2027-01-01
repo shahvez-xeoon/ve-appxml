@@ -1,15 +1,9 @@
 import {MaterialCommunityIcons} from '@expo/vector-icons';
 import React, {useEffect, useRef} from 'react';
-import {
-  ActivityIndicator,
-  findNodeHandle,
-  Text,
-  UIManager,
-  View,
-} from 'react-native';
+import {ActivityIndicator, findNodeHandle, StyleSheet, Text, UIManager, View} from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
 import {isTV} from '../../../lib/tv';
 import {TVFocusable, TVFocusGuide} from '../../../components/tv';
-import {useM3Colors} from '../../../theme/M3PaletteContext';
 import type {ProviderExtension} from '../../../lib/storage/extensionStorage';
 import type {ProviderTestStatus} from './ProviderStatusBadge';
 
@@ -40,180 +34,136 @@ export const ProviderCardActions: React.FC<ProviderCardActionsProps> = ({
   onUninstall,
   onOpenSettings,
 }) => {
-  const colors = useM3Colors();
   const testButtonRef = useRef<View>(null);
   const installFocusedRef = useRef(false);
 
-  // The Install button unmounts once the provider is installed. Move focus to
-  // the Test button that replaces it, or TV focus is lost.
   useEffect(() => {
     if (!isTV || !installed || !installFocusedRef.current) return;
     installFocusedRef.current = false;
     const timer = setTimeout(() => {
       const handle = findNodeHandle(testButtonRef.current);
-      if (handle) {
-        UIManager.dispatchViewManagerCommand(handle, 'requestTVFocus', []);
-      }
+      if (handle) UIManager.dispatchViewManagerCommand(handle, 'requestTVFocus', []);
     }, 50);
     return () => clearTimeout(timer);
   }, [installed]);
 
   if (!installed) {
     return (
-      <View style={{padding: 12}}>
-        <TVFocusable
-          testID={`install-provider-${itemKey}`}
-          accessibilityLabel={`Install ${provider.display_name}`}
-          disabled={installing}
-          onPress={onInstall}
-          onFocus={() => {
-            installFocusedRef.current = true;
-          }}
-          onBlur={() => {
-            installFocusedRef.current = false;
-          }}
-          borderRadius={16}
-          focusScale={1.04}
-          style={{
-            height: 48,
-            width: '100%',
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'center',
-            backgroundColor: colors.primary,
-            borderRadius: 16,
-          }}>
-          {installing ? (
-            <ActivityIndicator size="small" color={colors.onPrimary} />
-          ) : (
-            <MaterialCommunityIcons
-              name="download"
-              size={20}
-              color={colors.onPrimary}
-            />
-          )}
-          <Text
-            style={{
-              marginLeft: 8,
-              fontSize: 14,
-              fontWeight: 'bold',
-              color: colors.onPrimary,
-            }}>
-            {installing ? 'Installing' : 'Install'}
-          </Text>
-        </TVFocusable>
-      </View>
+      <TVFocusable
+        testID={`install-provider-${itemKey}`}
+        accessibilityLabel={`Install ${provider.display_name}`}
+        disabled={installing}
+        onPress={onInstall}
+        onFocus={() => { installFocusedRef.current = true; }}
+        onBlur={() => { installFocusedRef.current = false; }}
+        borderRadius={999}
+        focusScale={1.06}
+        style={{
+          height: 36,
+          minWidth: 86,
+          paddingHorizontal: 14,
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'center',
+          borderRadius: 999,
+          overflow: 'hidden',
+          borderWidth: 1,
+          borderColor: 'rgba(196, 214, 255, 0.42)',
+          backgroundColor: 'rgba(56, 189, 248, 0.24)',
+        }}>
+        <LinearGradient
+          pointerEvents="none"
+          start={{x: 0, y: 0}}
+          end={{x: 1, y: 1}}
+          colors={['rgba(56, 189, 248, 0.45)', 'rgba(139, 92, 246, 0.45)']}
+          style={StyleSheet.absoluteFill}
+        />
+        {installing ? <ActivityIndicator size="small" color="#FFFFFF" /> : <MaterialCommunityIcons name="download" size={16} color="#FFFFFF" />}
+        <Text style={{marginLeft: 5, fontSize: 12, fontWeight: '700', color: '#FFFFFF'}}>
+          {installing ? '...' : 'Install'}
+        </Text>
+      </TVFocusable>
     );
   }
 
   return (
-    <TVFocusGuide style={{flexDirection: 'row', gap: 8, padding: 12}}>
-      {/* Test Button */}
+    <TVFocusGuide style={{flexDirection: 'row', gap: 8, paddingHorizontal: 12, paddingVertical: 10}}>
       <TVFocusable
         ref={testButtonRef}
         testID={`test-provider-${itemKey}`}
         accessibilityLabel={`Test ${provider.display_name}`}
         disabled={testStatus === 'testing'}
         onPress={onTest}
-        borderRadius={16}
-        focusScale={1.05}
+        borderRadius={12}
+        focusScale={1.04}
         style={{
-          height: 48,
+          height: 38,
           flex: 1,
           minWidth: 0,
           flexDirection: 'row',
           alignItems: 'center',
           justifyContent: 'center',
-          paddingHorizontal: 4,
-          backgroundColor: colors.surfaceContainerHighest,
-          borderRadius: 16,
+          paddingHorizontal: 6,
+          backgroundColor: 'rgba(108, 140, 255, 0.14)',
+          borderWidth: 1,
+          borderColor: 'rgba(165, 180, 252, 0.20)',
+          borderRadius: 12,
         }}>
-        {testStatus === 'testing' ? (
-          <ActivityIndicator size="small" color={primary} />
-        ) : (
-          <MaterialCommunityIcons name="flask" size={18} color={primary} />
-        )}
-        <Text
-          numberOfLines={1}
-          style={{
-            marginLeft: 4,
-            fontSize: 12,
-            fontWeight: 'bold',
-            color: colors.onSurface,
-          }}>
+        {testStatus === 'testing' ? <ActivityIndicator size="small" color={primary} /> : <MaterialCommunityIcons name="flask-outline" size={16} color="#93C5FD" />}
+        <Text numberOfLines={1} style={{marginLeft: 5, fontSize: 12, fontWeight: '600', color: '#E2E8F0'}}>
           {testStatus === 'testing' ? 'Testing' : 'Test'}
         </Text>
       </TVFocusable>
 
-      {/* Settings Button (if supported) */}
       {hasSettings && onOpenSettings && (
         <TVFocusable
           testID={`settings-provider-${itemKey}`}
           accessibilityLabel={`Settings for ${provider.display_name}`}
           onPress={onOpenSettings}
-          borderRadius={16}
-          focusScale={1.05}
+          borderRadius={12}
+          focusScale={1.04}
           style={{
-            height: 48,
+            height: 38,
             flex: 1,
             minWidth: 0,
             flexDirection: 'row',
             alignItems: 'center',
             justifyContent: 'center',
-            paddingHorizontal: 4,
-            backgroundColor: colors.surfaceContainerHighest,
-            borderRadius: 16,
+            paddingHorizontal: 6,
+            backgroundColor: 'rgba(255, 255, 255, 0.06)',
+            borderWidth: 1,
+            borderColor: 'rgba(255, 255, 255, 0.12)',
+            borderRadius: 12,
           }}>
-          <MaterialCommunityIcons
-            name="cog"
-            size={18}
-            color={colors.onSurface}
-          />
-          <Text
-            numberOfLines={1}
-            style={{
-              marginLeft: 4,
-              fontSize: 12,
-              fontWeight: 'bold',
-              color: colors.onSurface,
-            }}>
-            Settings
+          <MaterialCommunityIcons name="cog-outline" size={16} color="#E2E8F0" />
+          <Text numberOfLines={1} style={{marginLeft: 5, fontSize: 12, fontWeight: '600', color: '#E2E8F0'}}>
+            Config
           </Text>
         </TVFocusable>
       )}
 
-      {/* Uninstall Button */}
       <TVFocusable
         testID={`uninstall-provider-${itemKey}`}
         accessibilityLabel={`Uninstall ${provider.display_name}`}
         onPress={onUninstall}
-        borderRadius={16}
-        focusScale={1.05}
+        borderRadius={12}
+        focusScale={1.04}
         style={{
-          height: 48,
+          height: 38,
           flex: 1,
           minWidth: 0,
           flexDirection: 'row',
           alignItems: 'center',
           justifyContent: 'center',
-          paddingHorizontal: 4,
-          backgroundColor: colors.surfaceContainerHighest,
-          borderRadius: 16,
+          paddingHorizontal: 6,
+          backgroundColor: 'rgba(244, 63, 94, 0.12)',
+          borderWidth: 1,
+          borderColor: 'rgba(244, 63, 94, 0.28)',
+          borderRadius: 12,
         }}>
-        <MaterialCommunityIcons
-          name="delete-outline"
-          size={18}
-          color={colors.onErrorContainer}
-        />
-        <Text
-          numberOfLines={1}
-          style={{
-            marginLeft: 4,
-            fontSize: 12,
-            fontWeight: 'bold',
-            color: colors.onErrorContainer,
-          }}>
-          Uninstall
+        <MaterialCommunityIcons name="delete-outline" size={16} color="#FDA4AF" />
+        <Text numberOfLines={1} style={{marginLeft: 5, fontSize: 12, fontWeight: '600', color: '#FDA4AF'}}>
+          Remove
         </Text>
       </TVFocusable>
     </TVFocusGuide>

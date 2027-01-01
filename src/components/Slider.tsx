@@ -1,6 +1,7 @@
 import {tvScrollAnimationEnabled} from '../lib/tv/performance';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-import {useWindowDimensions, View} from 'react-native';
+import {ActivityIndicator, useWindowDimensions, View} from 'react-native';
+import {providerManager} from '../lib/services/ProviderManager';
 import {FlatList} from 'react-native-gesture-handler';
 import React, {
   memo,
@@ -181,7 +182,83 @@ const Slider = ({
     });
     pendingOffset.current = undefined;
   }, []);
-  const uniquePosts = useMemo(() => deduplicatePosts(posts), [posts]);
+  const [extraPosts, setExtraPosts] = React.useState<Post[]>([]);
+  const [loadingMore, setLoadingMore] = React.useState(false);
+  const nextPageRef = useRef(2);
+  const hasMoreRef = useRef(true);
+  const loadingMoreRef = useRef(false);
+  const paginationAbortRef = useRef<AbortController | null>(null);
+  const activeProviderValue = providerValue || posts[0]?.provider || fallbackProviderValue || '';
+
+  useEffect(() => {
+    paginationAbortRef.current?.abort();
+    setExtraPosts([]);
+    setLoadingMore(false);
+    nextPageRef.current = 2;
+    hasMoreRef.current = true;
+    loadingMoreRef.current = false;
+    return () => {
+      paginationAbortRef.current?.abort();
+    };
+  }, [scrollKey, filter, activeProviderValue]);
+
+  const loadMoreHorizontal = useCallback(() => {
+    if (
+      isLoading ||
+      isSearch ||
+      filter === 'recent' ||
+      !activeProviderValue ||
+      loadingMoreRef.current ||
+      !hasMoreRef.current ||
+      posts.length === 0
+    ) {
+      return;
+    }
+    loadingMoreRef.current = true;
+    setLoadingMore(true);
+    const controller = new AbortController();
+    paginationAbortRef.current = controller;
+    const pageToLoad = nextPageRef.current;
+    providerManager
+      .getPosts({
+        filter,
+        filters: filters as Record<string, unknown> | undefined,
+        page: pageToLoad,
+        providerValue: activeProviderValue,
+        signal: controller.signal,
+      })
+      .then(more => {
+        if (controller.signal.aborted) return;
+        if (!more || more.length === 0) {
+          hasMoreRef.current = false;
+          return;
+        }
+        nextPageRef.current = pageToLoad + 1;
+        setExtraPosts(prev => {
+          const seen = new Set([...posts, ...prev].map(p => p.link));
+          const fresh = more.filter(p => p && p.link && !seen.has(p.link));
+          if (fresh.length === 0) {
+            hasMoreRef.current = false;
+            return prev;
+          }
+          return [...prev, ...fresh];
+        });
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) hasMoreRef.current = false;
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          loadingMoreRef.current = false;
+          setLoadingMore(false);
+        }
+      });
+  }, [activeProviderValue, filter, filters, isLoading, isSearch, posts]);
+
+  const uniquePosts = useMemo(
+    () => deduplicatePosts([...posts, ...extraPosts]),
+    [posts, extraPosts],
+  );
   const uniformItemSpan = useMemo(() => {
     if (uniquePosts.length === 0) return undefined;
     const widthFor = (item: Post) => {
@@ -445,6 +522,8 @@ const Slider = ({
           // rebinding work on both phones and TV boxes.
           windowSize={3}
           removeClippedSubviews={false}
+          onEndReached={loadMoreHorizontal}
+          onEndReachedThreshold={0.6}
           ListFooterComponent={
             !isLoading && error ? (
               <View className="flex flex-row w-96 justify-center h-10 items-center">
@@ -461,6 +540,21 @@ const Slider = ({
                   className="text-center text-m3-on-surface-variant">
                   No content found
                 </AppText>
+              </View>
+            ) : loadingMore ? (
+              <View
+                style={{
+                  width: 72,
+                  height: 186,
+                  marginLeft: 14,
+                  borderRadius: 18,
+                  backgroundColor: 'rgba(22, 19, 42, 0.72)',
+                  borderWidth: 1,
+                  borderColor: 'rgba(165, 180, 252, 0.16)',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}>
+                <ActivityIndicator size="small" color={colors.primary} />
               </View>
             ) : isTV && filter !== 'recent' && posts.length > 0 ? (
               <View

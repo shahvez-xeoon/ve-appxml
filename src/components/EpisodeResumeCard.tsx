@@ -1,6 +1,7 @@
 import React from 'react';
-import {ScrollView, View} from 'react-native';
+import {ScrollView, StyleSheet, View} from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import LinearGradient from 'react-native-linear-gradient';
 import {useM3Colors} from '../theme/M3PaletteContext';
 import {useTVFocusBorderColor} from '../lib/tv/useTVFocusBorderColor';
 import {EpisodeRange} from '../lib/utils/episodeRanges';
@@ -10,18 +11,15 @@ import Text from './ui/Text';
 export interface ResumeTarget {
   mode: 'resume' | 'next' | 'start';
   title: string;
-  /** Season label shown before the title, when it differs from the open one. */
   seasonTitle?: string;
-  /** Watched fraction, 0 to 1. */
   progress?: number;
-  /** Seconds left, for the "left" label. */
   remainingSeconds?: number;
 }
 
 const HEADINGS: Record<ResumeTarget['mode'], string> = {
-  resume: 'Resume',
-  next: 'Up next',
-  start: 'Start watching',
+  resume: 'Resume Watching',
+  next: 'Play Next',
+  start: 'Play Now',
 };
 
 const formatRemaining = (seconds: number) => {
@@ -32,12 +30,10 @@ const formatRemaining = (seconds: number) => {
   return rest ? `${hours}h ${rest}m left` : `${hours}h left`;
 };
 
-/** Wide primary button at the top of the episode list. */
 export const EpisodeResumeCard = React.forwardRef<
   View,
   {target: ResumeTarget; onPress: () => void}
 >(({target, onPress}, ref) => {
-  const colors = useM3Colors();
   const focusBorderColor = useTVFocusBorderColor();
   const details = [
     target.seasonTitle,
@@ -59,43 +55,65 @@ export const EpisodeResumeCard = React.forwardRef<
       focusBorderColor={focusBorderColor}
       onPress={onPress}
       style={{
-        backgroundColor: colors.primary,
+        backgroundColor: '#1E1A3A',
         borderRadius: 20,
-        marginBottom: 14,
+        borderWidth: 1,
+        borderColor: 'rgba(196, 214, 255, 0.36)',
+        marginBottom: 16,
         overflow: 'hidden',
       }}>
+      <LinearGradient
+        pointerEvents="none"
+        start={{x: 0, y: 0}}
+        end={{x: 1, y: 1}}
+        colors={['#2563EB', '#7C3AED', '#DB2777']}
+        style={StyleSheet.absoluteFill}
+      />
       <View
         style={{
           alignItems: 'center',
           flexDirection: 'row',
           gap: 14,
           paddingHorizontal: 18,
-          paddingVertical: 14,
+          paddingVertical: 15,
         }}>
-        <Ionicons
-          name={target.mode === 'next' ? 'play-skip-forward' : 'play'}
-          size={26}
-          color={colors.onPrimary}
-        />
+        <View
+          style={{
+            width: 40,
+            height: 40,
+            borderRadius: 20,
+            backgroundColor: 'rgba(255, 255, 255, 0.22)',
+            borderWidth: 1,
+            borderColor: 'rgba(255, 255, 255, 0.35)',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}>
+          <Ionicons
+            name={target.mode === 'next' ? 'play-skip-forward' : 'play'}
+            size={20}
+            color="#FFFFFF"
+            style={{marginLeft: target.mode === 'next' ? 0 : 2}}
+          />
+        </View>
         <View style={{flex: 1}}>
           <Text
             role="titleMedium"
-            style={{color: colors.onPrimary, fontWeight: '700'}}>
+            style={{color: '#FFFFFF', fontWeight: '700'}}>
             {HEADINGS[target.mode]}
           </Text>
           <Text
-            role="bodyMedium"
+            role="bodySmall"
             numberOfLines={1}
-            style={{color: colors.onPrimary, opacity: 0.85}}>
+            style={{color: 'rgba(255,255,255,0.88)', marginTop: 1}}>
             {details}
           </Text>
         </View>
       </View>
       {target.mode === 'resume' && target.progress !== undefined && (
-        <View style={{backgroundColor: 'rgba(0,0,0,0.10)', height: 4}}>
+        <View style={{backgroundColor: 'rgba(0,0,0,0.28)', height: 4}}>
           <View
             style={{
-              backgroundColor: 'rgba(0,0,0,0.24)',
+              backgroundColor: '#FFFFFF',
               height: 4,
               width: `${Math.min(100, Math.max(2, target.progress * 100))}%`,
             }}
@@ -106,7 +124,6 @@ export const EpisodeResumeCard = React.forwardRef<
   );
 });
 
-/** Row of chips that picks which block of 50 episodes the list shows. */
 export const EpisodeRangeChips: React.FC<{
   ranges: EpisodeRange[];
   selectedStart: number;
@@ -129,16 +146,18 @@ export const EpisodeRangeChips: React.FC<{
             accessibilityRole="button"
             accessibilityLabel={`Episodes ${label}`}
             accessibilityState={{selected}}
-            borderRadius={16}
+            borderRadius={999}
             focusScale={1}
             focusBorderColor={focusBorderColor}
             onPress={() => onSelect(range)}
             style={{
               backgroundColor: selected
-                ? colors.secondaryContainer
-                : colors.surfaceContainerHigh,
-              borderColor: selected ? 'transparent' : colors.outlineVariant,
-              borderRadius: 16,
+                ? 'rgba(108, 140, 255, 0.28)'
+                : 'rgba(22, 19, 42, 0.72)',
+              borderColor: selected
+                ? 'rgba(165, 180, 252, 0.55)'
+                : 'rgba(165, 180, 252, 0.14)',
+              borderRadius: 999,
               borderWidth: 1,
               paddingHorizontal: 16,
               paddingVertical: 8,
@@ -146,9 +165,8 @@ export const EpisodeRangeChips: React.FC<{
             <Text
               role="labelLarge"
               style={{
-                color: selected
-                  ? colors.onSecondaryContainer
-                  : colors.onSurfaceVariant,
+                color: selected ? '#FFFFFF' : colors.onSurfaceVariant,
+                fontWeight: selected ? '700' : '500',
               }}>
               {label}
             </Text>

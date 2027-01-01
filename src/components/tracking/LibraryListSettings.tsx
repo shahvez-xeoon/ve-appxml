@@ -48,7 +48,7 @@ export function LibraryListSettings({trackers}: {trackers: readonly Tracker[]}) 
   if (!connected) return null;
   return <SettingsSection title="Add to Library">
     <SettingsSwitchRow title="Show online lists" divider={enabled}
-      description="Turn off to save only to Vega. Tracking stays unchanged."
+      description="Turn off to save only to AERON. Tracking stays unchanged."
       value={enabled} onValueChange={value => write(onlineListsKey, value)}/>
     {enabled && services.map(tracker => <ConnectedService key={tracker.id} tracker={tracker}/>)}
   </SettingsSection>;

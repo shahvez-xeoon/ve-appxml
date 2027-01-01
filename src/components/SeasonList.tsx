@@ -255,14 +255,15 @@ export const EpisodeCardRow: React.FC<EpisodeCardRowProps> = ({
         className="w-full my-1"
         style={{opacity: isCompleted || isSticky ? 0.6 : 1}}>
         <View
-          className="min-h-[70px] flex-row w-full items-center px-3 py-1.5"
+          className="min-h-[68px] flex-row w-full items-center px-3.5 py-2"
           style={{
-            backgroundColor: colors.surfaceContainer,
-            borderRadius: 14,
+            backgroundColor: 'rgba(20, 18, 38, 0.76)',
+            borderRadius: 18,
             borderWidth: 1,
-            borderColor: colors.outlineVariant,
-            gap: 4,
-            minHeight: 70,
+            borderColor: 'rgba(165, 180, 252, 0.14)',
+            gap: 8,
+            minHeight: 68,
+            marginVertical: 2,
           }}>
           <TouchableOpacity
             accessibilityRole="button"
@@ -326,15 +327,15 @@ export const EpisodeCardRow: React.FC<EpisodeCardRowProps> = ({
           {...selectionA11y}
           style={{
             flex: 1,
-            minHeight: 76,
+            minHeight: 74,
             flexDirection: 'row',
             alignItems: 'center',
-            paddingHorizontal: 12,
+            paddingHorizontal: 14,
             paddingVertical: 10,
-            backgroundColor: colors.surfaceContainer,
-            borderRadius: 14,
+            backgroundColor: 'rgba(20, 18, 38, 0.78)',
+            borderRadius: 18,
             borderWidth: 1,
-            borderColor: colors.outlineVariant,
+            borderColor: 'rgba(165, 180, 252, 0.16)',
             gap: 12,
           }}
           focusedStyle={{

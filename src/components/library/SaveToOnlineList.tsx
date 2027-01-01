@@ -18,7 +18,7 @@ export type ListSelection = {tracker: Tracker; account: string; list?: OnlineLis
 
 export function ListSectionHeader({tracker, onManage}: {tracker?: Tracker; onManage?: () => void}) {
   const colors = useM3Colors();
-  const title = tracker?.name ?? 'Vega Library';
+  const title = tracker?.name ?? 'AERON Library';
   return <View
     style={{flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 4}}>
     {tracker ? <TrackerLogo id={tracker.id} size={18}/> :

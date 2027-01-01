@@ -242,23 +242,14 @@ const Preferences = ({navigation}: any) => {
               }}
             />
             <ExternalAppPreference kind="downloader" />
-            <SettingsSwitchRow
-              title="Skip in-app webview"
-              description="Open web links directly in your default browser"
-              value={skipInAppWebview}
-              divider={false}
-              onValueChange={next => {
-                settingsStorage.setSkipInAppWebview(next);
-                setSkipInAppWebview(next);
-              }}
-            />
+
           </SettingsSection>
 
           {hasFirebase ? (
             <SettingsSection title="Privacy">
               <SettingsSwitchRow
                 title="Usage and crash reports"
-                description="Help improve Vega with anonymous diagnostics"
+                description="Help improve AERON with anonymous diagnostics"
                 value={telemetryOptIn}
                 divider={false}
                 onValueChange={async next => {

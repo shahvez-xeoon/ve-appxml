@@ -182,21 +182,7 @@ const Appearance = ({navigation}: Props) => {
             divider={false}
           />
         </SettingsSection>
-        <SettingsSection title="Feed">
-          <SettingsSwitchRow
-            title="Show hero"
-            description="Show a featured hero banner on Feed using metadata API"
-            value={showFeedHero}
-            onValueChange={setShowFeedHero}
-          />
-          <SettingsSwitchRow
-            title="Show search"
-            description="Show a TMDB search bar on Feed"
-            value={showFeedSearch}
-            onValueChange={setShowFeedSearch}
-            divider={false}
-          />
-        </SettingsSection>
+
       </SettingsSearchScrollView>
       {blurElement}
       {showBottomBarStyles && (

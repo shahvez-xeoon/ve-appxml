@@ -24,39 +24,39 @@ export interface NavigationTabMeta {
 
 export const NAVIGATION_TAB_META: Record<NavigationTabId, NavigationTabMeta> = {
   HomeStack: {
-    label: 'Discover',
-    icon: 'water-outline',
-    settingsDescription: 'Browse your hubs and continue watching',
+    label: 'Home',
+    icon: 'home-variant-outline',
+    settingsDescription: 'Browse your providers and continue watching',
     canHide: true,
   },
   FeedStack: {
-    label: 'Pulse',
-    icon: 'fire',
-    settingsDescription: 'Explore curated feeds and trending lists',
+    label: 'Feed',
+    icon: 'compass-outline',
+    settingsDescription: 'Browse custom catalogs and discovery lists',
     canHide: true,
   },
   SearchStack: {
-    label: 'Find',
+    label: 'Search',
     icon: 'magnify',
-    settingsDescription: 'Search across all connected hubs',
+    settingsDescription: 'Search across installed providers',
     canHide: true,
   },
   WatchListStack: {
-    label: 'Vault',
-    icon: 'layers-triple-outline',
-    settingsDescription: 'Saved titles, collections, and playlists',
+    label: 'Library',
+    icon: 'bookmark-outline',
+    settingsDescription: 'Saved titles, collections, and external lists',
     canHide: true,
   },
   DownloadsStack: {
-    label: 'Offline',
-    icon: 'cloud-download-outline',
-    settingsDescription: 'Manage offline videos and active transfers',
+    label: 'Downloads',
+    icon: 'download-circle-outline',
+    settingsDescription: 'Manage saved videos and active downloads',
     canHide: true,
   },
   SettingsStack: {
-    label: 'Control',
-    icon: 'tune-variant',
-    settingsDescription: 'AERON preferences, liquid UI, and controls',
+    label: 'Settings',
+    icon: 'cog-outline',
+    settingsDescription: 'App preferences and account controls',
     canHide: false,
   },
 };
@@ -135,7 +135,7 @@ export function getVisibleNavigationTabs(
   const normalizedOrder = normalizeNavigationTabOrder(order);
   const normalizedHidden = normalizeHiddenNavigationTabs(hidden);
   return normalizedOrder.filter(
-    tab => !isNavigationTabHidden(tab, normalizedHidden),
+    tab => tab !== 'FeedStack' && !isNavigationTabHidden(tab, normalizedHidden),
   );
 }
 
@@ -145,8 +145,9 @@ export function getHiddenNavigationTabsInOrder(
 ): HideableNavigationTabId[] {
   const normalizedOrder = normalizeNavigationTabOrder(order);
   const normalizedHidden = normalizeHiddenNavigationTabs(hidden);
-  return normalizedOrder.filter((tab): tab is HideableNavigationTabId =>
-    isNavigationTabHidden(tab, normalizedHidden),
+  return normalizedOrder.filter(
+    (tab): tab is HideableNavigationTabId =>
+      tab !== 'FeedStack' && isNavigationTabHidden(tab, normalizedHidden),
   );
 }
 

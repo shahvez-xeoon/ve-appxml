@@ -110,7 +110,7 @@ const downloadUpdate = async (
       title: 'Update downloaded',
       message: error ?? (allowed
         ? 'The update is ready to install.'
-        : 'Allow AERON to install unknown apps in Android settings, then return here to install the update.'),
+        : 'Allow Vega to install unknown apps in Android settings, then return here to install the update.'),
       actions: [
         ...secondaryActions,
         {
@@ -284,7 +284,7 @@ export const startMandatoryGithubUpdate = async (
   }
   try {
     const res = await fetch(
-      'https://api.github.com/repos/shahvez-xeoon/ve-appxml/releases/latest',
+      'https://api.github.com/repos/vega-org/vega-app/releases/latest',
     );
     if (!res.ok) {
       throw new Error(`HTTP ${res.status}`);
@@ -327,7 +327,7 @@ export const checkForUpdate = async (
   try {
     const beta = settingsStorage.getUpdateChannel() !== 'stable';
     const endpoint = beta ? 'releases?per_page=100' : 'releases/latest';
-    const res = await fetch(`https://api.github.com/repos/shahvez-xeoon/ve-appxml/${endpoint}`);
+    const res = await fetch(`https://api.github.com/repos/vega-org/vega-app/${endpoint}`);
     if (res.status === 403 || res.status === 429) {
       Toast.show(
         'GitHub API rate limit exceeded. Please wait a few minutes before trying again.',
@@ -561,7 +561,7 @@ const About = ({navigation}: any) => {
             <AppText
               role="headlineLargeEmphasized"
               className="text-m3-on-background">
-              'About AERON'
+              {isPlayStore ? 'About Vega' : 'About & updates'}
             </AppText>
           </View>
           <AppText role="bodyLarge" className="mt-1 text-m3-on-surface-variant">
@@ -576,7 +576,7 @@ const About = ({navigation}: any) => {
 
           <SettingsRow
             title="Version"
-            description={`AERON ${Application.nativeApplicationVersion || ''}`}
+            description={`Vega ${Application.nativeApplicationVersion || ''}`}
             icon="information-outline"
             divider={isPlayStore}
             trailing={<View />}
@@ -589,8 +589,8 @@ const About = ({navigation}: any) => {
               <SettingsSwitchRow
                 ref={autoDownloadRef}
                 nextFocusUp={backHandle}
-                title="Download updates in AERON"
-                description="Download releases inside AERON when available"
+                title="Download updates in Vega"
+                description="Download releases in Vega when you select Update"
                 value={autoDownload}
                 onValueChange={next => {
                   setAutoDownload(next);
@@ -599,7 +599,7 @@ const About = ({navigation}: any) => {
               />
               <SettingsSwitchRow
                 title="Check on startup"
-                description="Look for a new release when AERON opens"
+                description="Look for a new release when Vega opens"
                 value={autoCheckUpdate}
                 onValueChange={next => {
                   setAutoCheckUpdate(next);
@@ -711,8 +711,8 @@ const About = ({navigation}: any) => {
             paddingVertical: 24,
             textAlign: 'center',
           }}>
-          AERON · Liquid Glass Edition (Based on open-source Vega). Uses TMDB
-          APIs; not endorsed, certified, or otherwise approved by TMDB.
+          Vega uses TMDB and the TMDB APIs but is not endorsed, certified, or
+          otherwise approved by TMDB.
         </AppText>
       </SettingsSearchScrollView>
       {blurElement}

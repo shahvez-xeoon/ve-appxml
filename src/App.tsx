@@ -555,28 +555,28 @@ const makeTabIcon =
   );
 
 const homeTabOptions = {
-  title: 'Discover',
-  tabBarIcon: makeTabIcon('water', 'water-outline'),
+  title: 'Home',
+  tabBarIcon: makeTabIcon('home-variant', 'home-variant-outline'),
 };
 const feedTabOptions = {
-  title: 'Pulse',
-  tabBarIcon: makeTabIcon('fire', 'fire'),
+  title: 'Feed',
+  tabBarIcon: makeTabIcon('compass', 'compass-outline'),
 };
 const searchTabOptions = {
-  title: 'Find',
+  title: 'Search',
   tabBarIcon: makeTabIcon('magnify', 'magnify'),
 };
 const watchListTabOptions = {
-  title: 'Vault',
-  tabBarIcon: makeTabIcon('layers-triple', 'layers-triple-outline'),
+  title: 'Library',
+  tabBarIcon: makeTabIcon('bookmark', 'bookmark-outline'),
 };
 const downloadsTabOptions = {
-  title: 'Offline',
-  tabBarIcon: makeTabIcon('cloud-download', 'cloud-download-outline'),
+  title: 'Downloads',
+  tabBarIcon: makeTabIcon('download', 'download-outline'),
 };
 const settingsTabOptions = {
-  title: 'Control',
-  tabBarIcon: makeTabIcon('tune-variant', 'tune-variant'),
+  title: 'Settings',
+  tabBarIcon: makeTabIcon('cog', 'cog-outline'),
 };
 
 function TabScreenInsetProvider({

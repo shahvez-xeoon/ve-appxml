@@ -18,16 +18,16 @@ export type AnimatedTabIconName =
 
 type IonName = React.ComponentProps<typeof Ionicons>['name'];
 
-const AERON_TAB_ICONS: Record<
+const CLEAN_TAB_ICONS: Record<
   AnimatedTabIconName,
   {active: IonName; inactive: IonName}
 > = {
-  home: {active: 'prism', inactive: 'prism-outline'},
-  feed: {active: 'flame', inactive: 'flame-outline'},
+  home: {active: 'home', inactive: 'home-outline'},
+  feed: {active: 'compass', inactive: 'compass-outline'},
   search: {active: 'search', inactive: 'search-outline'},
-  watchlist: {active: 'albums', inactive: 'albums-outline'},
-  download: {active: 'cloud-download', inactive: 'cloud-download-outline'},
-  settings: {active: 'options', inactive: 'options-outline'},
+  watchlist: {active: 'bookmark', inactive: 'bookmark-outline'},
+  download: {active: 'download', inactive: 'download-outline'},
+  settings: {active: 'settings', inactive: 'settings-outline'},
 };
 
 type AnimatedTabIconProps = {
@@ -41,33 +41,35 @@ export const AnimatedTabIcon = React.memo(function AnimatedTabIcon({
   name,
   active,
   color,
-  size = 24,
+  size = 22,
 }: AnimatedTabIconProps) {
-  const scale = useSharedValue(active ? 1.12 : 1);
+  const scale = useSharedValue(active ? 1.08 : 1);
+  const lift = useSharedValue(active ? -1 : 0);
 
   useEffect(() => {
     if (isLowMemoryTV) {
       cancelAnimation(scale);
+      cancelAnimation(lift);
       scale.value = 1;
+      lift.value = 0;
       return;
     }
-    scale.value = withSpring(active ? 1.14 : 1, {
-      damping: 14,
-      stiffness: 240,
-    });
-    return () => cancelAnimation(scale);
-  }, [active, scale]);
+    scale.value = withSpring(active ? 1.1 : 1, {damping: 15, stiffness: 260});
+    lift.value = withSpring(active ? -1.5 : 0, {damping: 15, stiffness: 260});
+    return () => {
+      cancelAnimation(scale);
+      cancelAnimation(lift);
+    };
+  }, [active, lift, scale]);
 
   const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{scale: scale.value}],
+    transform: [{translateY: lift.value}, {scale: scale.value}],
   }));
 
-  const pair = AERON_TAB_ICONS[name] ?? AERON_TAB_ICONS.home;
-  const iconName = active ? pair.active : pair.inactive;
-
+  const pair = CLEAN_TAB_ICONS[name] ?? CLEAN_TAB_ICONS.home;
   return (
     <Animated.View style={animatedStyle}>
-      <Ionicons name={iconName} size={size} color={color} />
+      <Ionicons name={active ? pair.active : pair.inactive} size={size} color={color} />
     </Animated.View>
   );
 });

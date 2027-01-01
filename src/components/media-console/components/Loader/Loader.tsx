@@ -1,16 +1,14 @@
 import React from 'react';
-import { View } from 'react-native';
-import LoadingIndicator from '../../../ui/LoadingIndicator';
-import { styles } from './styles';
+import {View} from 'react-native';
+import AnimatedHourglass from '../../../AnimatedHourglass';
+import {styles} from './styles';
 
 interface LoaderProps {
   color?: string;
 }
 
-export const Loader = ({ color }: LoaderProps) => {
-  return (
-    <View style={styles.container}>
-      <LoadingIndicator color={color} size={58} />
-    </View>
-  );
-};
+export const Loader = ({color}: LoaderProps) => (
+  <View style={styles.container}>
+    <AnimatedHourglass sandColor={color} size={62} />
+  </View>
+);

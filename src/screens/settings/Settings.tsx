@@ -193,7 +193,7 @@ import {
   isNsfwWatchHistoryEnabled,
   isWatchHistoryEnabled,
 } from '../../lib/player/watchHistory';
-import GitHubStarButton from './components/GitHubStarButton';
+
 import DnsPreference from './components/DnsPreference';
 import {isDiscordPresenceSupported} from '../../lib/discord/discordPresence';
 import Button from '../../components/ui/Button';
@@ -670,25 +670,7 @@ const Settings = ({navigation}: Props) => {
                   />
                 </SettingsSection>
 
-                <SettingsSection title="Data Management">
-                  <SettingsRow
-                    title="Data management"
-                    description="Backups, cache, watch progress, and sync"
-                    icon="database-outline"
-                    divider={false}
-                    onPress={() => navigation.navigate('DataManagement')}
-                  />
-                </SettingsSection>
 
-                <SettingsSection title="Vega">
-                  <SettingsRow
-                    title={isPlayStore ? 'About Vega' : 'About & updates'}
-                    description={isPlayStore ? 'Version and app details' : 'Version, updates, and diagnostics'}
-                    icon="information-outline"
-                    onPress={() => navigation.navigate('About')}
-                  />
-                  <GitHubStarButton primary={colors.primary} />
-                </SettingsSection>
               </>
             )}
           </View>

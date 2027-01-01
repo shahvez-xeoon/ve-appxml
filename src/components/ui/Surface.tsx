@@ -22,18 +22,18 @@ const Surface = ({
   const colors = useM3Colors();
   const isLight = isLightHex(colors.background);
   const darkGlass: Record<SurfaceLevel, string> = {
-    lowest: 'rgba(6, 20, 34, 0.56)',
-    low: 'rgba(10, 30, 48, 0.58)',
-    default: 'rgba(14, 42, 66, 0.60)',
-    high: 'rgba(18, 54, 82, 0.64)',
-    highest: 'rgba(24, 68, 102, 0.68)',
+    lowest: 'rgba(13, 11, 25, 0.72)',
+    low: 'rgba(18, 16, 34, 0.74)',
+    default: 'rgba(22, 19, 42, 0.76)',
+    high: 'rgba(28, 24, 52, 0.80)',
+    highest: 'rgba(35, 30, 64, 0.84)',
   };
   const lightGlass: Record<SurfaceLevel, string> = {
-    lowest: 'rgba(255, 255, 255, 0.72)',
-    low: 'rgba(242, 251, 255, 0.76)',
-    default: 'rgba(232, 247, 255, 0.78)',
-    high: 'rgba(220, 242, 255, 0.82)',
-    highest: 'rgba(208, 238, 255, 0.86)',
+    lowest: 'rgba(255, 255, 255, 0.78)',
+    low: 'rgba(248, 248, 255, 0.82)',
+    default: 'rgba(242, 243, 255, 0.84)',
+    high: 'rgba(235, 237, 255, 0.88)',
+    highest: 'rgba(228, 231, 255, 0.92)',
   };
   const backgrounds = isLight ? lightGlass : darkGlass;
 
@@ -43,13 +43,13 @@ const Surface = ({
       style={[
         {
           backgroundColor: backgrounds[level],
-          borderRadius: isTV ? 22 : 24,
-          borderWidth: outlined ? 1.2 : 1,
+          borderRadius: isTV ? 20 : 22,
+          borderWidth: 1,
           borderColor: isLight
-            ? 'rgba(14, 116, 144, 0.18)'
+            ? 'rgba(99, 102, 241, 0.14)'
             : outlined
-              ? 'rgba(186, 240, 255, 0.36)'
-              : 'rgba(165, 232, 255, 0.20)',
+              ? 'rgba(165, 180, 252, 0.30)'
+              : 'rgba(165, 180, 252, 0.13)',
           overflow: 'hidden',
         },
         style,
@@ -58,18 +58,10 @@ const Surface = ({
         pointerEvents="none"
         colors={
           isLight
-            ? [
-                'rgba(255, 255, 255, 0.55)',
-                'rgba(56, 189, 248, 0.04)',
-                'rgba(255, 255, 255, 0.10)',
-              ]
-            : [
-                'rgba(186, 240, 255, 0.14)',
-                'rgba(56, 189, 248, 0.03)',
-                'rgba(4, 18, 30, 0.12)',
-              ]
+            ? ['rgba(255, 255, 255, 0.65)', 'rgba(255, 255, 255, 0.0)']
+            : ['rgba(255, 255, 255, 0.08)', 'rgba(108, 140, 255, 0.02)', 'rgba(0, 0, 0, 0.14)']
         }
-        locations={[0, 0.42, 1]}
+        locations={isLight ? [0, 0.45] : [0, 0.38, 1]}
         style={StyleSheet.absoluteFill}
       />
       {children}

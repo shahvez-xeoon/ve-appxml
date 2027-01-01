@@ -220,7 +220,7 @@ export class SettingsStorage {
 
   // Theme settings
   getPrimaryColor(): string {
-    return mainStorage.getString(SettingsKeys.PRIMARY_COLOR) || '#FFFFFF';
+    return mainStorage.getString(SettingsKeys.PRIMARY_COLOR) || '#6C8CFF';
   }
 
   setPrimaryColor(color: string): void {
@@ -326,7 +326,7 @@ export class SettingsStorage {
   }
 
   isDynamicInfoAccentEnabled(): boolean {
-    return mainStorage.getBool(SettingsKeys.DYNAMIC_INFO_ACCENT, true);
+    return mainStorage.getBool(SettingsKeys.DYNAMIC_INFO_ACCENT, false);
   }
 
   setDynamicInfoAccentEnabled(enabled: boolean): void {

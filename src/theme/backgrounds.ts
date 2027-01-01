@@ -37,15 +37,15 @@ export type BackgroundPreset = {
 export const THEME_BACKGROUND_PRESETS: BackgroundPreset[] = [
   {
     id: 'default',
-    label: 'Liquid Aqua',
+    label: 'Obsidian Glass',
     kind: 'gradient',
     dark: {
-      base: '#030A12',
-      gradient: ['#0B2A3E', '#061624', '#030A12'],
+      base: '#080711',
+      gradient: ['#14102C', '#0A0818', '#080711'],
     },
     light: {
-      base: '#EDF7FC',
-      gradient: ['#CFEFFD', '#E3F4FC', '#EDF7FC'],
+      base: '#F4F4FA',
+      gradient: ['#E7E6FA', '#F0EFF9', '#F4F4FA'],
     },
   },
   {

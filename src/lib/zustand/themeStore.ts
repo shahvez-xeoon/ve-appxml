@@ -85,7 +85,7 @@ const useThemeStore = create<Theme>()(
       },
     }),
     {
-      name: 'theme-storage',
+      name: 'aeron-theme-v2',
       //@ts-expect-error
       storage: createJSONStorage(() => storage),
       merge: (persistedState, currentState) => {

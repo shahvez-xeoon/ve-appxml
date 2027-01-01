@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react'
 import Animated, {
   useAnimatedStyle,
   withTiming,
+  withSpring,
   withSequence,
   useSharedValue,
   withDelay,
@@ -11,6 +12,7 @@ import Animated, {
   cancelAnimation,
 } from 'react-native-reanimated';
 import type { SharedValue } from 'react-native-reanimated';
+import LinearGradient from 'react-native-linear-gradient';
 import Icon from '@expo/vector-icons/MaterialIcons';
 import AntDesign from '@expo/vector-icons/AntDesign';
 import * as Brightness from 'expo-brightness';
@@ -197,146 +199,99 @@ const INDICATOR_FADE_IN = 120;
 const INDICATOR_FADE_OUT = 220;
 
 const ControlOverlay = React.memo(
-  ({
-    value,
-    isVisible,
-    isVolume,
-    maximum = 1,
-    minimum = 0,
-  }: {
-    value: number;
-    isVisible: boolean;
-    isVolume: boolean;
-    maximum?: number;
-    minimum?: number;
-  }) => {
+  ({value, isVisible, isVolume, maximum = 1, minimum = 0}: {value: number; isVisible: boolean; isVolume: boolean; maximum?: number; minimum?: number}) => {
     const opacity = useSharedValue(0);
-    // Stays mounted for the length of the fade out. Unmounting straight from
-    // the gesture's onFinalize is what made it vanish instantly before.
+    const popScale = useSharedValue(0.88);
+    const liquidLevel = useSharedValue(0);
     const [mounted, setMounted] = useState(isVisible);
     const unmountRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-    useEffect(() => {
-      if (unmountRef.current) {
-        clearTimeout(unmountRef.current);
-        unmountRef.current = null;
-      }
-      cancelAnimation(opacity);
-
-      if (isVisible) {
-        setMounted(true);
-        opacity.value = withTiming(1, { duration: INDICATOR_FADE_IN });
-      } else {
-        opacity.value = withTiming(0, { duration: INDICATOR_FADE_OUT });
-        unmountRef.current = setTimeout(() => {
-          setMounted(false);
-          unmountRef.current = null;
-        }, INDICATOR_FADE_OUT);
-      }
-    }, [isVisible, opacity]);
-
-    useEffect(
-      () => () => {
-        if (unmountRef.current) {
-          clearTimeout(unmountRef.current);
-        }
-      },
-      [],
-    );
-
-    const fadeStyle = useAnimatedStyle(() => ({ opacity: opacity.value }), []);
     const volumeFill = isVolume ? getVolumeIndicatorFill(value, maximum) : undefined;
-    const fillFraction = volumeFill?.normal ??
+    const fillFraction =
+      volumeFill?.normal ??
       (value < 0 && minimum < 0
         ? Math.min(1, Math.abs(value) / Math.abs(minimum))
         : Math.max(0, Math.min(1, value)));
-    const barColor = isVolume ? 'white' : getBrightnessIndicatorColor(value);
 
-    const containerStyle = useMemo(
-      () => ({
-        position: 'absolute' as const,
-        top: '50%' as const,
-        marginTop: -102,
-        left: isVolume ? ('7%' as const) : undefined,
-        right: isVolume ? undefined : ('7%' as const),
-        backgroundColor: 'rgba(0, 0, 0, 0.55)',
-        borderRadius: 18,
-        width: 56,
-        paddingHorizontal: 8,
-        paddingVertical: 14,
-        alignItems: 'center' as const,
-        zIndex: 1000,
-      }),
-      [isVolume],
-    );
+    useEffect(() => {
+      liquidLevel.value = withSpring(Math.max(0, Math.min(1, fillFraction)), {damping: 16, stiffness: 220, mass: 0.7});
+    }, [fillFraction, liquidLevel]);
 
-    const textStyle = useMemo(
-      () => ({
-        color: 'white',
-        marginBottom: 9,
-        fontSize: 13,
-        fontWeight: '600' as const,
-      }),
-      [],
-    );
+    useEffect(() => {
+      if (unmountRef.current) { clearTimeout(unmountRef.current); unmountRef.current = null; }
+      cancelAnimation(opacity);
+      cancelAnimation(popScale);
+      if (isVisible) {
+        setMounted(true);
+        opacity.value = withTiming(1, {duration: INDICATOR_FADE_IN});
+        popScale.value = withSpring(1, {damping: 15, stiffness: 260});
+      } else {
+        opacity.value = withTiming(0, {duration: INDICATOR_FADE_OUT});
+        popScale.value = withTiming(0.9, {duration: INDICATOR_FADE_OUT});
+        unmountRef.current = setTimeout(() => { setMounted(false); unmountRef.current = null; }, INDICATOR_FADE_OUT);
+      }
+    }, [isVisible, opacity, popScale]);
 
-    const trackStyle = useMemo(
-      () => ({
-        width: 6,
-        height: 120,
-        borderRadius: 3,
-        overflow: 'hidden' as const,
-        justifyContent: 'flex-end' as const,
-        backgroundColor: 'rgba(255, 255, 255, 0.3)',
-      }),
-      [],
-    );
+    useEffect(() => () => { if (unmountRef.current) clearTimeout(unmountRef.current); }, []);
 
-    const fillStyle = useMemo(
-      () => ({
-        width: '100%' as const,
-        height: `${Math.round(fillFraction * 100)}%` as `${number}%`,
-        borderRadius: 3,
-        backgroundColor: barColor,
-      }),
-      [fillFraction, barColor],
-    );
-
-    const iconStyle = useMemo(() => ({ marginTop: 10 }), []);
+    const shellStyle = useAnimatedStyle(() => ({opacity: opacity.value, transform: [{scale: popScale.value}]}));
+    const LIQUID_HEIGHT = 128;
+    const liquidFillStyle = useAnimatedStyle(() => ({height: Math.max(0, liquidLevel.value * LIQUID_HEIGHT)}));
 
     const iconName = useMemo(() => {
-      if (isVolume) {
-        return value === 0
-          ? 'volume-mute'
-          : value < 0.3
-            ? 'volume-down'
-            : 'volume-up';
-      }
+      if (isVolume) return value === 0 ? 'volume-mute' : value < 0.3 ? 'volume-down' : 'volume-up';
       return value < 0 ? 'brightness-3' : 'brightness-6';
     }, [isVolume, value]);
 
     if (!mounted) return null;
 
+    const isBoosted = Boolean(volumeFill && volumeFill.boost > 0);
+    const liquidColors = isVolume
+      ? (isBoosted ? ['#FB7185', '#EC4899', '#8B5CF6'] : ['#38BDF8', '#8B5CF6', '#EC4899'])
+      : (value < 0 ? ['#818CF8', '#4F46E5', '#1E1B4B'] : ['#FDE68A', '#38BDF8', '#6366F1']);
+
     return (
-      <Animated.View style={[containerStyle as any, fadeStyle]}>
-        <Text style={textStyle}>{Math.round(value * 100)}%</Text>
-        <View style={trackStyle}>
-          <View style={fillStyle} />
+      <Animated.View
+        style={[
+          {
+            position: 'absolute',
+            top: '50%',
+            marginTop: -112,
+            left: isVolume ? '6%' : undefined,
+            right: isVolume ? undefined : '6%',
+            width: 58,
+            paddingVertical: 14,
+            paddingHorizontal: 8,
+            borderRadius: 29,
+            backgroundColor: 'rgba(13, 11, 28, 0.78)',
+            borderWidth: 1.2,
+            borderColor: 'rgba(196, 214, 255, 0.32)',
+            alignItems: 'center',
+            overflow: 'hidden',
+            zIndex: 1000,
+            shadowColor: isVolume ? '#38BDF8' : '#A855F7',
+            shadowOffset: {width: 0, height: 8},
+            shadowOpacity: 0.4,
+            shadowRadius: 18,
+            elevation: 14,
+          },
+          shellStyle,
+        ]}>
+        <LinearGradient pointerEvents="none" colors={['rgba(255, 255, 255, 0.14)', 'rgba(255, 255, 255, 0.0)']} locations={[0, 0.42]} style={StyleSheet.absoluteFill} />
+        <Text style={{color: '#F8FAFC', marginBottom: 10, fontSize: 12, fontWeight: '700', fontVariant: ['tabular-nums']}}>
+          {Math.round(value * 100)}%
+        </Text>
+        <View style={{width: 18, height: LIQUID_HEIGHT, borderRadius: 9, overflow: 'hidden', justifyContent: 'flex-end', backgroundColor: 'rgba(255, 255, 255, 0.10)', borderWidth: 1, borderColor: 'rgba(255, 255, 255, 0.18)'}}>
+          <Animated.View style={[{width: '100%', borderRadius: 9, overflow: 'hidden'}, liquidFillStyle]}>
+            <LinearGradient colors={liquidColors} start={{x: 0.5, y: 0}} end={{x: 0.5, y: 1}} style={StyleSheet.absoluteFill} />
+            <View style={{position: 'absolute', top: 0, left: 0, right: 0, height: 3.5, borderRadius: 3, backgroundColor: 'rgba(255, 255, 255, 0.78)'}} />
+          </Animated.View>
           {volumeFill && volumeFill.boost > 0 ? (
-            <View
-              style={{
-                position: 'absolute',
-                bottom: 0,
-                width: '100%',
-                height: `${volumeFill.boost * 100}%`,
-                borderRadius: 3,
-                backgroundColor: getVolumeIndicatorColor(value),
-              }}
-            />
+            <View style={{position: 'absolute', bottom: 0, width: '100%', height: `${Math.min(100, volumeFill.boost * 100)}%`, borderRadius: 9, backgroundColor: getVolumeIndicatorColor(value), opacity: 0.85}} />
           ) : null}
         </View>
-        <View style={iconStyle}>
-          <Icon name={iconName} size={22} color="white" />
+        <View style={{marginTop: 10}}>
+          <Icon name={iconName} size={20} color="#E0F2FE" />
         </View>
       </Animated.View>
     );

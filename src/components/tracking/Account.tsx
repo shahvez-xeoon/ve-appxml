@@ -157,7 +157,7 @@ export function Login({tracker, onConnected, onClose, onTitlePress}: {
         }}
       />
     ) : !started ? <>
-      <Label>Vega will open {tracker.name} in your browser. Sign in and approve access, and you'll come back here.</Label>
+      <Label>AERON will open {tracker.name} in your browser. Sign in and approve access, and you'll come back here.</Label>
       <Button primary label="Open sign-in page" onPress={() => setStarted(true)}/>
     </> : error ? <>
       <Label error>{error}</Label>

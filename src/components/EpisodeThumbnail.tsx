@@ -87,9 +87,9 @@ export default function EpisodeThumbnail({
         key="compact"
         style={{
           alignItems: 'center',
-          backgroundColor: colors.surfaceContainerHigh,
-          borderColor: colors.outlineVariant,
-          borderRadius: 10,
+          backgroundColor: 'rgba(108, 140, 255, 0.18)',
+          borderColor: 'rgba(165, 180, 252, 0.30)',
+          borderRadius: 19,
           borderWidth: 1,
           height: COMPACT_SIZE,
           justifyContent: 'center',

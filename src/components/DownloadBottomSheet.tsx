@@ -619,7 +619,7 @@ const DownloadBottomSheet = ({
 
           {/* External / Internal Button */}
           <SheetButton
-            accessibilityLabel={`${isAlwaysExternal ? 'Download in Vega' : 'Open externally'}: ${formatP2pText(item.server || 'Unknown Server')}`}
+            accessibilityLabel={`${isAlwaysExternal ? 'Download in AERON' : 'Open externally'}: ${formatP2pText(item.server || 'Unknown Server')}`}
             activeOpacity={0.7}
             onPress={() => {
               if (isAlwaysExternal) {

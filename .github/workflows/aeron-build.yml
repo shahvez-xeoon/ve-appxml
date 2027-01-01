@@ -36,53 +36,54 @@ jobs:
 
       - uses: ./.github/actions/ffmpeg
 
-      - name: Process AERON Liquid Logo (auto transparent background)
-        if: hashFiles('assets/aeron_logo_raw.png') != ''
+      - name: Process AERON v2 Obsidian Logo
+        if: hashFiles('assets/aeron_logo_v2.png') != ''
         shell: bash
         run: |
           python3 -m pip install --quiet pillow
           python3 - <<'PY'
-          from PIL import Image
-          from collections import deque
+          from PIL import Image, ImageDraw, ImageFilter
 
-          img = Image.open('assets/aeron_logo_raw.png').convert('RGBA')
-          px = img.load()
+          img = Image.open('assets/aeron_logo_v2.png').convert('RGBA')
           w, h = img.size
-          visited = set()
-          q = deque()
-          for x in range(w):
-              q.append((x, 0))
-              q.append((x, h - 1))
+          px = img.load()
+          xs, ys = [], []
           for y in range(h):
-              q.append((0, y))
-              q.append((w - 1, y))
-          while q:
-              x, y = q.popleft()
-              if (x, y) in visited or not (0 <= x < w and 0 <= y < h):
-                  continue
-              visited.add((x, y))
-              r, g, b, a = px[x, y]
-              if r > 238 and g > 238 and b > 238:
-                  px[x, y] = (r, g, b, 0)
-                  q.extend([(x+1, y), (x-1, y), (x, y+1), (x, y-1)])
+              for x in range(w):
+                  r, g, b, a = px[x, y]
+                  mx, mn = max(r, g, b), min(r, g, b)
+                  if mx > 90 and (mx - mn) > 30:
+                      xs.append(x)
+                      ys.append(y)
 
-          bbox = img.getbbox()
-          if bbox:
-              img = img.crop(bbox)
+          if len(xs) > 100:
+              cx = (min(xs) + max(xs)) // 2
+              cy = (min(ys) + max(ys)) // 2
+              span = max(max(xs) - min(xs), max(ys) - min(ys))
+              half = int(span * 0.62)
+              box = (max(0, cx - half), max(0, cy - half), min(w, cx + half), min(h, cy + half))
+              cropped = img.crop(box)
+          else:
+              cropped = img
 
-          def make_padded(canvas_size, scale):
-              canvas = Image.new('RGBA', (canvas_size, canvas_size), (0, 0, 0, 0))
-              target = int(canvas_size * scale)
-              copy = img.copy()
-              copy.thumbnail((target, target), Image.Resampling.LANCZOS)
-              canvas.paste(copy, ((canvas_size - copy.width)//2, (canvas_size - copy.height)//2), copy)
+          def make_icon(size, scale, bg_rgba):
+              canvas = Image.new('RGBA', (size, size), bg_rgba)
+              target = int(size * scale)
+              c = cropped.resize((target, target), Image.Resampling.LANCZOS)
+              mask = Image.new('L', (target, target), 0)
+              draw = ImageDraw.Draw(mask)
+              inset = int(target * 0.06)
+              draw.rounded_rectangle([inset, inset, target - inset, target - inset], radius=int(target * 0.24), fill=255)
+              mask = mask.filter(ImageFilter.GaussianBlur(radius=max(2, target // 28)))
+              c.putalpha(mask)
+              canvas.paste(c, ((size - target) // 2, (size - target) // 2), c)
               return canvas
 
-          make_padded(1024, 0.68).save('assets/adaptive_icon.png')
-          make_padded(1024, 0.82).save('assets/vega-icon.png')
+          make_icon(1024, 0.70, (18, 16, 30, 255)).save('assets/adaptive_icon.png')
+          make_icon(1024, 0.88, (18, 16, 30, 255)).save('assets/vega-icon.png')
           for fname, sz in [('logo.png', 192), ('logo@1,5x.png', 288), ('logo@2x.png', 384), ('logo@3x.png', 576), ('logo@4x.png', 768)]:
-              make_padded(sz, 0.85).save(f'assets/bootsplash/{fname}')
-          print("AERON icons generated cleanly!")
+              make_icon(sz, 0.86, (9, 8, 20, 0)).save(f'assets/bootsplash/{fname}')
+          print("AERON v2 Obsidian icons generated cleanly!")
           PY
 
       - name: Generate Release Signing Keystore

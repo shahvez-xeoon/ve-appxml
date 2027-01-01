@@ -17,6 +17,7 @@ import {
   StyleSheet,
   Text,
 } from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
 import {styles} from './styles';
 import {controlForegroundColor} from '../../../../lib/player/controlStyle';
 import {formatTime} from '../../utils';
@@ -240,9 +241,11 @@ export const Seekbar = ({
           style={[
             styles.track,
             {
-              height: 2 * size,
-              top: 9 * size,
-              borderRadius: size,
+              height: (seeking ? 7 : 4.5) * size,
+              top: (seeking ? 6.5 : 7.75) * size,
+              borderRadius: 999,
+              backgroundColor: 'rgba(255, 255, 255, 0.16)',
+              overflow: 'hidden',
             },
           ]}
           onLayout={event => {
@@ -257,10 +260,10 @@ export const Seekbar = ({
             style={{
               width: cachedPosition,
               backgroundColor: 'rgba(255, 255, 255, 0.34)',
-              height: 2 * size,
+              height: (seeking ? 7 : 4.5) * size,
               position: 'absolute',
               top: 0,
-              borderRadius: size,
+              borderRadius: 999,
             }}
             pointerEvents="none"
           />
@@ -269,13 +272,15 @@ export const Seekbar = ({
               styles.fill,
               {
                 width: seekerFillWidth,
-                height: 2 * size,
-                borderRadius: size,
-                backgroundColor: seekColor || '#FFF',
+                height: (seeking ? 7 : 4.5) * size,
+                borderRadius: 999,
+                overflow: 'hidden',
+                backgroundColor: 'transparent',
               },
             ]}
-            pointerEvents="none"
-          />
+            pointerEvents="none">
+            <LinearGradient start={{x: 0, y: 0.5}} end={{x: 1, y: 0.5}} colors={['#38BDF8', '#8B5CF6', '#EC4899']} style={StyleSheet.absoluteFill} />
+          </View>
           {duration > 0 && trackWidth > 0 && skips && skips.length > 0
             ? skips.map((skip, idx) => {
                 const gaps = [];
@@ -391,12 +396,19 @@ export const Seekbar = ({
             style={[
               styles.circle,
               {
-                backgroundColor: seekColor || '#FFF',
-                top: 6 * size,
-                left: 8 * size,
-                width: 8 * size,
-                height: 8 * size,
-                borderRadius: 4 * size,
+                backgroundColor: '#FFFFFF',
+                borderWidth: 2,
+                borderColor: '#38BDF8',
+                top: (seeking ? 3 : 4.5) * size,
+                left: (seeking ? 5 : 6.5) * size,
+                width: (seeking ? 14 : 11) * size,
+                height: (seeking ? 14 : 11) * size,
+                borderRadius: 999,
+                shadowColor: '#38BDF8',
+                shadowOffset: {width: 0, height: 0},
+                shadowOpacity: 0.9,
+                shadowRadius: 8,
+                elevation: 6,
               },
             ]}
             pointerEvents="none"

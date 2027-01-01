@@ -143,21 +143,27 @@ const InfoAction = ({
       }}
       accessibilityLabel={label}
       onPress={onPress}
+      borderRadius={18}
       style={{
         alignItems: 'center',
         flex: 1,
-        justifyContent: 'flex-start',
-        minHeight: 76,
-        paddingHorizontal: 4,
-        paddingVertical: 8,
+        justifyContent: 'center',
+        minHeight: 68,
+        marginHorizontal: 4,
+        paddingHorizontal: 6,
+        paddingVertical: 10,
+        borderRadius: 18,
+        backgroundColor: 'rgba(22, 19, 42, 0.72)',
+        borderWidth: 1,
+        borderColor: 'rgba(165, 180, 252, 0.16)',
       }}>
-      <MaterialCommunityIcons name={icon} size={30} color={colors.primary} />
+      <MaterialCommunityIcons name={icon} size={23} color={colors.primary} />
       <AppText
-        role="labelMediumEmphasized"
-        numberOfLines={2}
+        role="labelSmallEmphasized"
+        numberOfLines={1}
         style={{
-          color: colors.onSurfaceVariant,
-          marginTop: 9,
+          color: colors.onSurface,
+          marginTop: 6,
           textAlign: 'center',
         }}>
         {label}
@@ -172,14 +178,14 @@ const CompactChip = ({label}: {label: string}) => {
   return (
     <View
       style={{
-        backgroundColor: colors.surfaceContainerHigh,
-        borderColor: colors.outlineVariant,
+        backgroundColor: 'rgba(24, 21, 46, 0.74)',
+        borderColor: 'rgba(165, 180, 252, 0.18)',
         borderWidth: 1,
-        borderRadius: 8,
-        paddingHorizontal: 9,
+        borderRadius: 999,
+        paddingHorizontal: 12,
         paddingVertical: 5,
       }}>
-      <AppText role="labelMediumEmphasized" style={{color: colors.onSurface}}>
+      <AppText role="labelMedium" style={{color: colors.onSurface}}>
         {label}
       </AppText>
     </View>
@@ -454,14 +460,7 @@ const ContentOverview = ({
               onPress={onSearchTitle}
             />
           ) : null}
-          {onOpenWeb ? (
-            <InfoAction
-              icon="web"
-              label="Web"
-              preferredFocus={!onFollowShow && !(showSearchInline && onSearchTitle)}
-              onPress={onOpenWeb}
-            />
-          ) : null}
+
           {onOpenStory ? (
             <InfoAction
               icon="book-open-page-variant-outline"

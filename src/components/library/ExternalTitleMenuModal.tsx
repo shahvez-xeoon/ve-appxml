@@ -213,7 +213,7 @@ const ExternalTitleMenuModal = ({
           {(attachment || allowUnlinkedSave) && (
             <MenuButton
               icon="bookmark-plus-outline"
-              label={allowUnlinkedSave ? 'Add to Library' : 'Save to Vega Library'}
+              label={allowUnlinkedSave ? 'Add to Library' : 'Save to AERON Library'}
               onPress={() => {
                 onClose();
                 onSaveToLibrary();

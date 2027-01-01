@@ -86,7 +86,7 @@ const entries: SearchEntry[] = [
     route: 'Appearance',
     keywords: 'ambient fluid info detail page all pages background dynamic only',
   },
-  ...['Appearance', 'Accent color', 'Dynamic info accent', 'Launcher icon'].map(
+  ...['Appearance', 'Accent color', 'Dynamic info accent'].map(
     (label): SearchEntry => ({
       label,
       page: 'Appearance',
@@ -98,8 +98,6 @@ const entries: SearchEntry[] = [
   ...['Tab bar labels', 'Hamburger menu', 'Continue watching'].map(
     (label): SearchEntry => ({label, page: 'Appearance', route: 'Appearance'}),
   ),
-  {label: 'Show hero', page: 'Appearance', route: 'Appearance', keywords: 'feed hero banner metadata featured'},
-  {label: 'Show search', page: 'Appearance', route: 'Appearance', keywords: 'feed search bar tmdb'},
   {
     label: 'Navigation tabs',
     page: 'Appearance',
@@ -178,28 +176,7 @@ const entries: SearchEntry[] = [
     'Bottom elevation', 'Reset to defaults'].map(
     (label): SearchEntry => ({label, page: 'Subtitle style', route: 'SubTitlesPreferences', keywords: 'captions', androidOnly: true}),
   ),
-  ...['Data management', 'Sync', 'Clear watch progress', 'Clear cache', 'Clear WebView data',
-    'Export backup', 'Import backup', 'Erase all local data'].map(
-    (label): SearchEntry => ({label, page: 'Data management', route: 'DataManagement'}),
-  ),
-  {label: 'About & updates', page: 'Vega', route: 'About', keywords: 'app information version'},
-  ...['Version', 'Download updates in Vega', 'Check on startup', 'Update channel', 'Check for updates',
-    'OTA updates', 'Check for OTA update', 'Current bundle',
-    'Detailed logging', 'Export logs', 'Clear logs'].map(
-    (label): SearchEntry => ({
-      label,
-      page: 'About & updates',
-      route: 'About',
-      standalone: ['Download updates in Vega', 'Check on startup', 'Update channel', 'Check for updates'].includes(label),
-      phoneOnly: ['Detailed logging', 'Export logs', 'Clear logs'].includes(label),
-      keywords:
-        label === 'Update channel'
-          ? 'stable beta prerelease nightly'
-          : label.includes('OTA') || label === 'Current bundle'
-            ? 'ota over the air github verified bundle'
-            : undefined,
-    }),
-  ),
+
 ];
 
 export function searchSettings(
@@ -221,8 +198,8 @@ export function searchSettings(
       if (!platform.isPlayStore || entry.route !== 'About') return entry;
       return {
         ...entry,
-        label: entry.label === 'About & updates' ? 'About Vega' : entry.label,
-        page: entry.page === 'About & updates' ? 'About Vega' : entry.page,
+        label: entry.label === 'About & updates' ? 'About AERON' : entry.label,
+        page: entry.page === 'About & updates' ? 'About AERON' : entry.page,
       };
     })
     .filter(entry => {

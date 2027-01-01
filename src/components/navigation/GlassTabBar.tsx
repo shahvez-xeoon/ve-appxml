@@ -48,12 +48,12 @@ interface GlassTabBarProps {
 
 const SUBPAGE_TRANSITION_MS = 200;
 const DARK_GLASS_GRADIENT_COLORS = [
-  'rgba(24, 78, 114, 0.48)',
-  'rgba(8, 26, 44, 0.62)',
+  'rgba(24, 21, 46, 0.62)',
+  'rgba(10, 9, 22, 0.78)',
 ];
 const LIGHT_GLASS_GRADIENT_COLORS = [
-  'rgba(226, 246, 255, 0.82)',
-  'rgba(202, 236, 252, 0.74)',
+  'rgba(255, 255, 255, 0.84)',
+  'rgba(242, 243, 255, 0.78)',
 ];
 
 const GlassTabBarBackdrop = React.memo(function GlassTabBarBackdrop({
@@ -99,8 +99,8 @@ const GlassTabBarBackdrop = React.memo(function GlassTabBarBackdrop({
       <LinearGradient
         colors={
           isLight
-            ? ['rgba(255, 255, 255, 0.65)', 'rgba(255, 255, 255, 0)']
-            : ['rgba(190, 242, 255, 0.28)', 'rgba(56, 189, 248, 0.04)', 'rgba(0, 0, 0, 0)']
+            ? ['rgba(255, 255, 255, 0.72)', 'rgba(255, 255, 255, 0)']
+            : ['rgba(224, 234, 255, 0.22)', 'rgba(108, 140, 255, 0.04)', 'rgba(0, 0, 0, 0)']
         }
         locations={isLight ? [0, 0.45] : [0, 0.35, 1]}
         style={StyleSheet.absoluteFill}
@@ -270,7 +270,7 @@ export const GlassTabBar = React.memo(function GlassTabBar({
           isLight && styles.lightShadowShell,
           {
             borderRadius: pillRadius,
-            width: items.length * 68 + GLASS_BAR_PADDING * 2,
+            width: Math.min(windowWidth - 24, items.length * 68 + GLASS_BAR_PADDING * 2),
           },
         ]}>
         <GestureDetector gesture={gesture}>
@@ -355,24 +355,24 @@ const styles = StyleSheet.create({
   shadowShell: {
     maxWidth: '100%',
     alignSelf: 'center',
-    shadowColor: '#38BDF8',
+    shadowColor: '#6C8CFF',
     shadowOffset: {width: 0, height: 10},
-    shadowOpacity: 0.36,
-    shadowRadius: 22,
+    shadowOpacity: 0.28,
+    shadowRadius: 24,
     elevation: 16,
   },
   lightShadowShell: {
-    shadowOpacity: 0.16,
+    shadowOpacity: 0.14,
   },
   glassBar: {
     alignItems: 'center',
     flexDirection: 'row',
-    borderWidth: 1.2,
-    borderColor: 'rgba(170, 236, 255, 0.32)',
+    borderWidth: 1,
+    borderColor: 'rgba(186, 204, 255, 0.26)',
     overflow: 'hidden',
   },
   lightGlassBar: {
-    borderColor: 'rgba(14, 116, 144, 0.22)',
+    borderColor: 'rgba(99, 102, 241, 0.18)',
   },
   glassSelection: {
     position: 'absolute',
@@ -380,17 +380,17 @@ const styles = StyleSheet.create({
     bottom: GLASS_BAR_PADDING,
     start: GLASS_BAR_PADDING,
     borderWidth: 1,
-    backgroundColor: 'rgba(56, 189, 248, 0.24)',
-    borderColor: 'rgba(190, 242, 255, 0.44)',
+    backgroundColor: 'rgba(108, 140, 255, 0.24)',
+    borderColor: 'rgba(200, 218, 255, 0.36)',
   },
   lightGlassSelection: {
-    backgroundColor: 'rgba(14, 165, 233, 0.16)',
-    borderColor: 'rgba(14, 165, 233, 0.32)',
+    backgroundColor: 'rgba(99, 102, 241, 0.14)',
+    borderColor: 'rgba(99, 102, 241, 0.28)',
   },
   glassSelectionHighlight: {
     borderWidth: 1,
-    backgroundColor: 'rgba(190, 242, 255, 0.14)',
-    borderColor: 'rgba(224, 248, 255, 0.48)',
+    backgroundColor: 'rgba(220, 232, 255, 0.10)',
+    borderColor: 'rgba(235, 242, 255, 0.38)',
   },
   lightGlassSelectionHighlight: {
     backgroundColor: 'rgba(255, 255, 255, 0.36)',

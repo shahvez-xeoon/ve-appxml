@@ -218,7 +218,7 @@ module.exports = () => {
         allowBackup: true,
         adaptiveIcon: {
           foregroundImage: './assets/adaptive_icon.png',
-          backgroundColor: '#050D14',
+          backgroundColor: '#12101E',
         },
         launchMode: 'singleTask',
         supportsPictureInPicture: true,

@@ -168,7 +168,7 @@ ${errorInfo?.componentStack || 'Not available'}
         return (
           <View style={{flex: 1, justifyContent: 'center', padding: 24, backgroundColor: '#121212'}}>
             <Text style={{color: 'white', fontSize: 20, marginBottom: 16}}>
-              Vega couldn’t open this time.
+              AERON couldn’t open this time.
             </Text>
             <Button title="Try again" onPress={this.resetError} />
           </View>
@@ -331,7 +331,7 @@ const ErrorFallbackUI: React.FC<ErrorFallbackUIProps> = ({
             {Application.nativeBuildVersion})
           </Text>
           <Text className="text-gray-600 text-xs text-center mt-1">
-            If this keeps happening, report on github or discord
+            If this keeps happening, restart AERON and try again
           </Text>
         </View>
       </ScrollView>
